@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from firebase_admin import auth
-from ..auth.dependencies import get_current_user
+from src.auth.dependencies import get_current_user
 
 router = APIRouter()
 

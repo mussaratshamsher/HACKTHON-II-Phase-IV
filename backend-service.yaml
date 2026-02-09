@@ -1,0 +1,15 @@
+# backend-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-backend-service
+  labels:
+    app: todo-backend
+spec:
+  selector:
+    app: todo-backend # Selects pods with the label app: todo-backend
+  ports:
+    - protocol: TCP
+      port: 8000      # Service port
+      targetPort: 8000 # Container port
+  type: ClusterIP      # Internal to the cluster, accessible by other services

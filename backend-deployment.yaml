@@ -1,0 +1,36 @@
+# backend-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  labels:
+    app: todo-backend
+spec:
+  replicas: 1 # CRITICAL: Must be 1 for SQLite database to prevent corruption
+  selector:
+    matchLabels:
+      app: todo-backend
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      containers:
+      - name: todo-backend
+        image: mussaratshamsher/todo-backend:latest # Your Docker Hub image
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: backend-env-secret # Refers to the secret we created
+        env:
+        - name: PYTHONPATH
+          value: "/app"
+        volumeMounts:
+        - name: backend-db-storage
+          mountPath: /data # Mount the entire volume at /app
+
+      volumes:
+      - name: backend-db-storage
+        persistentVolumeClaim:
+          claimName: backend-db-pvc # Refers to the PVC we just created

@@ -3,11 +3,11 @@ import firebase_admin
 from firebase_admin import credentials
 from fastapi import FastAPI
 from sqlmodel import SQLModel
-from .database import engine
+from src.database import engine
 from fastapi.middleware.cors import CORSMiddleware
-from .api.routes import router as todo_router
-from .api.agent_routes import router as agent_router
-from .api.user_routes import router as user_router
+from src.api.routes import router as todo_router
+from src.api.agent_routes import router as agent_router
+from src.api.user_routes import router as user_router
 import uvicorn
 import json
 import os

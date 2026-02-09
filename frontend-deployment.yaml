@@ -1,0 +1,39 @@
+# frontend-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: todo-frontend
+spec:
+  replicas: 1 # Start with 1 replica
+  selector:
+    matchLabels:
+      app: todo-frontend
+  template:
+    metadata:
+      labels:
+        app: todo-frontend
+    spec:
+      containers:
+      - name: todo-frontend
+        image: mussaratshamsher/todo-frontend:latest # Your Docker Hub image
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NEXT_PUBLIC_API_BASE_URL
+          value: "http://todo-backend-service:8000/api" # URL to your backend service
+        # Frontend Firebase environment variables (from your Dockerfile.frontend)
+        # For a hackathon, hardcoding public keys is acceptable. For production, consider ConfigMaps or Secrets.
+        - name: NEXT_PUBLIC_FIREBASE_API_KEY
+          value: "AIzaSyDYcKBQsXJqmELKuud__XodJ3TkFXx_oYQ"
+        - name: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+          value: "todo-app-14b77.firebaseapp.com"
+        - name: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+          value: "todo-app-14b77"
+        - name: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+          value: "todo-app-14b77.firebasestorage.app"
+        - name: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+          value: "37371827186"
+        - name: NEXT_PUBLIC_FIREBASE_APP_ID
+          value: "1:37371827186:web:7b1039b056cbc9e2cc916b"

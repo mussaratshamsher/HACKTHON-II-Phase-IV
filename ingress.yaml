@@ -1,0 +1,21 @@
+# ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: todo-ingress
+  annotations:
+    # Optional: if you need to configure client-max-body-size for file uploads
+    # nginx.ingress.kubernetes.io/proxy-body-size: "0" # 0 means unlimited
+spec:
+  ingressClassName: nginx # Use the modern way to specify the Ingress Class
+  rules:
+  - host: todoapp.com # <<--- IMPORTANT: Replace with your actual domain or a local test domain
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: todo-frontend-service # Name of your frontend service
+            port:
+              number: 80 # Port exposed by the frontend service

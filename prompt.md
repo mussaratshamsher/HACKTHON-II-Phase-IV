@@ -5,3 +5,6 @@
         - NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=${NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET:-}
         - NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=${NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID:-}
         - NEXT_PUBLIC_FIREBASE_APP_ID=${NEXT_PUBLIC_FIREBASE_APP_ID:-}), Kubernetes deployments, services, ConfigMaps or Secrets for env variables, and expose the frontend externally. Keep it production-ready, modular, and ready for local testing."
+
+# run backend
+python -m uvicorn src.main:app --reload        
